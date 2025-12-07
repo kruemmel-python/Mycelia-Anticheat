@@ -12,6 +12,11 @@ class GpuBridge {
     GpuBridge();
     ~GpuBridge();
 
+    GpuBridge(const GpuBridge&) = delete;
+    GpuBridge& operator=(const GpuBridge&) = delete;
+    GpuBridge(GpuBridge&& other) noexcept;
+    GpuBridge& operator=(GpuBridge&& other) noexcept;
+
     // Computes the maximum cosine similarity between the latest feature vector
     // and the provided history using the OpenCL pairwise similarity kernel.
     float pairwise_similarity(const FeatureVector& latest,

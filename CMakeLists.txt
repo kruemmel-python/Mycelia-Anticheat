@@ -48,7 +48,7 @@ add_executable(mycelia_anticheat
     src/mycelia/gpu_bridge.cpp
     src/mycelia/similarity.cpp
     src/telemetry/logger.cpp
-    cc_OpenCL.c
+    CC_OpenCL.c
     CipherCore_NoiseCtrl.c
 )
 

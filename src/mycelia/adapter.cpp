@@ -1,8 +1,10 @@
 #include "mycelia/adapter.h"
 
+#include <utility>
+
 namespace mycelia::mycelia_adapter {
 
-Adapter::Adapter(FeatureBuilder builder, SimilarityEngine engine, telemetry::Logger& logger,
+Adapter::Adapter(FeatureBuilder builder, SimilarityEngine&& engine, telemetry::Logger& logger,
                  float max_expected_hp)
     : builder_(std::move(builder)),
       engine_(std::move(engine)),
