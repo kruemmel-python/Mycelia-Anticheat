@@ -3,6 +3,7 @@
 #include <iostream>
 #include <string>
 #include <thread>
+#include <utility>
 
 #include "cheat/buffer_patcher.h"
 #include "game/game_world.h"
@@ -29,7 +30,7 @@ int main(int argc, char** argv) {
     mycelia::telemetry::Logger logger(std::filesystem::path("data") / (enable_cheat ? "cheat" : "legal"));
     mycelia::mycelia_adapter::FeatureBuilder builder;
     mycelia::mycelia_adapter::SimilarityEngine engine(0.92f);
-    mycelia::mycelia_adapter::Adapter adapter(builder, engine, logger, 125.0f);
+    mycelia::mycelia_adapter::Adapter adapter(builder, std::move(engine), logger, 125.0f);
 
     for (uint32_t frame = 0; frame < config.max_frames; ++frame) {
         world.update();

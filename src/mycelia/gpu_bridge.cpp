@@ -33,6 +33,29 @@ std::vector<float> flatten_states(const FeatureVector& latest,
 
 GpuBridge::GpuBridge() { initialize_device(); }
 
+GpuBridge::GpuBridge(GpuBridge&& other) noexcept {
+    gpu_index_ = other.gpu_index_;
+    ready_ = other.ready_;
+    other.ready_ = false;
+    other.gpu_index_ = 0;
+}
+
+GpuBridge& GpuBridge::operator=(GpuBridge&& other) noexcept {
+    if (this != &other) {
+        if (ready_) {
+            finish_gpu(gpu_index_);
+            shutdown_gpu(gpu_index_);
+        }
+
+        gpu_index_ = other.gpu_index_;
+        ready_ = other.ready_;
+        other.ready_ = false;
+        other.gpu_index_ = 0;
+    }
+
+    return *this;
+}
+
 GpuBridge::~GpuBridge() {
     if (ready_) {
         finish_gpu(gpu_index_);

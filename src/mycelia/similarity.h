@@ -11,6 +11,11 @@ class SimilarityEngine {
   public:
     explicit SimilarityEngine(float threshold = 0.8f);
 
+    SimilarityEngine(const SimilarityEngine&) = delete;
+    SimilarityEngine& operator=(const SimilarityEngine&) = delete;
+    SimilarityEngine(SimilarityEngine&&) noexcept = default;
+    SimilarityEngine& operator=(SimilarityEngine&&) noexcept = default;
+
     SimilarityResult execute_pairwise_similarity_gpu(const FeatureVector& latest,
                                                       const std::vector<FeatureVector>& history) const;
 
